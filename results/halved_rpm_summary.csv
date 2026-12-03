@@ -1,0 +1,2 @@
+scenario,source,configured_rpm,total_requests,success,rate_limited,invalid
+per_minute_limit_halved,stand-in,15,20,15,5,0

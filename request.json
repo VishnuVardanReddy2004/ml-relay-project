@@ -1,0 +1,10 @@
+﻿{
+    "messages":  [
+                     {
+                         "content":  "Explain machine learning in simple words.",
+                         "role":  "user"
+                     }
+                 ],
+    "model":  "standin-model",
+    "stream":  true
+}

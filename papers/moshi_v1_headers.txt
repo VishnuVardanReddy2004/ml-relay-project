@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Length: 4694312
+content-type: application/pdf
+x-cloud-trace-context: 97c303a694909aa3791d2de8912eaf27
+content-disposition: inline; filename="2410.00037v1.pdf"
+link: <https://arxiv.org/pdf/2410.00037>; rel='canonical'
+access-control-allow-origin: *
+etag: "sha256:90829ad168b98dc2771b337dea9b9de3cc9f9028c5360fdac5c545ae7528f909"
+server: Google Frontend
+via: 1.1 google, 1.1 varnish, 1.1 varnish, 1.1 varnish
+last-modified: Wed, 02 Oct 2024 00:01:58 GMT
+Accept-Ranges: bytes
+Age: 379300
+Date: Thu, 12 Nov 2026 10:40:38 GMT
+X-Served-By: cache-lga-kjfk8660073-LGA, cache-lga-kjfk8660073-LGA, cache-lga-kjfk8660039-LGA, cache-bom-vanm7210049-BOM
+X-Cache: MISS, HIT, HIT
+X-Timer: S1794480039.670542,VS0,VE1
+

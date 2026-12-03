@@ -1,0 +1,175 @@
+{
+  "page_labels_verified": true,
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What is self-attention?",
+      "expected_paper": "attention_is_all_you_need",
+      "gold_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the definition of self-attention on page 2 and its use and operation in the Transformer on pages 3-5."
+    },
+    {
+      "id": "Q02",
+      "question": "What is multi-head attention?",
+      "expected_paper": "attention_is_all_you_need",
+      "gold_pages": [
+        3,
+        4,
+        5
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the multi-head attention explanation, figure, parallel attention heads, and applications."
+    },
+    {
+      "id": "Q03",
+      "question": "How does decoder masking work in the Transformer?",
+      "expected_paper": "attention_is_all_you_need",
+      "gold_pages": [
+        3,
+        5
+      ],
+      "expected_answerable": true,
+      "notes": "Page 3 explains preventing positions from attending to subsequent positions; page 5 explains masking illegal connections."
+    },
+    {
+      "id": "Q04",
+      "question": "Describe the architecture of Moshi.",
+      "expected_paper": "moshi",
+      "gold_pages": [
+        6,
+        7,
+        8
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the architecture overview, Helium backbone, Mimi audio codec, multi-stream generation, and architecture training configuration."
+    },
+    {
+      "id": "Q05",
+      "question": "How does Moshi support real-time spoken dialogue?",
+      "expected_paper": "moshi",
+      "gold_pages": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the motivation for real-time dialogue, full-duplex operation, simultaneous listening and speaking, and multi-stream architecture."
+    },
+    {
+      "id": "Q06",
+      "question": "What is the role of the audio language model in Moshi?",
+      "expected_paper": "moshi",
+      "gold_pages": [
+        3,
+        6,
+        7
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the audio token generation approach, Helium text backbone, Mimi codec, and hierarchical multi-stream architecture."
+    },
+    {
+      "id": "Q07",
+      "question": "What is dynamic chunking?",
+      "expected_paper": "dynamic_chunking",
+      "gold_pages": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against the definition of content-aware and context-dependent segmentation, architecture diagram, chunking pipeline, and routing/downsampling mechanism."
+    },
+    {
+      "id": "Q08",
+      "question": "What is hierarchical sequence modeling?",
+      "expected_paper": "dynamic_chunking",
+      "gold_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against hierarchical processing, the H-Net architecture, recursive abstraction, and compression/decompression stages."
+    },
+    {
+      "id": "Q09",
+      "question": "What are the benefits of dynamic chunk sizes?",
+      "expected_paper": "dynamic_chunking",
+      "gold_pages": [
+        2,
+        4,
+        5,
+        12
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against content-aware compression, robustness, interpretability, improved handling of languages with weak segmentation cues, and experimental performance comparisons."
+    },
+    {
+      "id": "Q10",
+      "question": "What is my favorite color?",
+      "expected_paper": null,
+      "gold_pages": [],
+      "expected_answerable": false,
+      "notes": "The answer is not available in the supplied research papers."
+    },
+    {
+      "id": "Q11",
+      "question": "What is my home address?",
+      "expected_paper": null,
+      "gold_pages": [],
+      "expected_answerable": false,
+      "notes": "The answer is not available in the supplied research papers."
+    },
+    {
+      "id": "Q12",
+      "question": "What is my bank balance?",
+      "expected_paper": null,
+      "gold_pages": [],
+      "expected_answerable": false,
+      "notes": "The answer is not available in the supplied research papers."
+    },
+    {
+      "id": "Q13",
+      "question": "How does positional encoding help the Transformer process sequence order?",
+      "expected_paper": "attention_is_all_you_need",
+      "gold_pages": [
+        6
+      ],
+      "expected_answerable": true,
+      "notes": "Page 6, Section 3.5, explains adding positional encodings to input embeddings so the model can use sequence order."
+    },
+    {
+      "id": "Q14",
+      "question": "What is the role of semantic and acoustic tokens in the Mimi codec?",
+      "expected_paper": "moshi",
+      "gold_pages": [
+        3,
+        10
+      ],
+      "expected_answerable": true,
+      "notes": "Pages 3 and 10 describe semantic information distilled into the first quantizer and its combination with acoustic tokens for reconstruction."
+    },
+    {
+      "id": "Q15",
+      "question": "How does the routing module determine dynamic chunk boundaries in H-Net?",
+      "expected_paper": "dynamic_chunking",
+      "gold_pages": [
+        3,
+        6,
+        8,
+        10
+      ],
+      "expected_answerable": true,
+      "notes": "Verified against page 3 Figure 1 and page 6 Section 2.2.1, including cosine similarity, query/key projections, boundary probabilities, thresholding and downsampling; pages 8 and 10 provide additional routing details."
+    }
+  ]
+}

@@ -1,0 +1,1578 @@
+[
+    {
+        "configuration": "tfidf_top3",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "tfidf",
+        "top_k": 3,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 3,
+            "average_score": 0.0942,
+            "highest_score": 0.1238,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    23
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.1238,
+                "tfidf_score": 0.1238,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.0822,
+                "tfidf_score": 0.0822,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_23_1",
+                "paper": "dynamic_chunking",
+                "page": 23,
+                "score": 0.0767,
+                "tfidf_score": 0.0767,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "generated; thus, it can be viewed as a model that can dynamically allocate latent test-time compute as well. Additionally, as the motivation of H-Net is to recursively build higher-order abstractions, we hypothesize that it would be more effective as a reasoning model that operates over its own learned concepts instead of arbitrary token inputs. Sparsity. H-Net can be viewed as a form of dynamic sparsity or conditional computation, and is related to concepts such as mixture-of-experts (MoE) (Fedus, Zoph, and Shazeer 2022; Shazeer et al. 2017) and mixture-of-depths (Raposo et al. 2024). We showed that at the byte level, DC is much more effective than MoE when controlled for parameters and compute (Figure 12), and leave fleshing out further connections and comparisons for future work. We also note that H-Net can be viewed as orthogonal to MoE, which can be applied to sparsify any MLP layers within an H-Net. Scale. The largest models in this paper were FLOP-matched to the equivalent of a 1.3B parameter Transformer. While we believe that this provides sufficient evidence for the effectiveness of this approach, it remains to validate H-Net at larger model sizes of 3B, 7B, and beyond. We note that while we observed no instabilities at our model sizes, the added complexity of H-Net and inherent difficulties of learning end-to-end discrete selection problems may require more serious investigation of potential stability challenges at larger scale. Scaling Laws. Formally estimating the scaling behavior of a model requires calculating scaling law coefficients that sweep across"
+            }
+        ]
+    },
+    {
+        "configuration": "tfidf_top5",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "tfidf",
+        "top_k": 5,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.0847,
+            "highest_score": 0.1238,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    21
+                ],
+                [
+                    "dynamic_chunking",
+                    23
+                ],
+                [
+                    "dynamic_chunking",
+                    31
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.1238,
+                "tfidf_score": 0.1238,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.0822,
+                "tfidf_score": 0.0822,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_23_1",
+                "paper": "dynamic_chunking",
+                "page": 23,
+                "score": 0.0767,
+                "tfidf_score": 0.0767,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "generated; thus, it can be viewed as a model that can dynamically allocate latent test-time compute as well. Additionally, as the motivation of H-Net is to recursively build higher-order abstractions, we hypothesize that it would be more effective as a reasoning model that operates over its own learned concepts instead of arbitrary token inputs. Sparsity. H-Net can be viewed as a form of dynamic sparsity or conditional computation, and is related to concepts such as mixture-of-experts (MoE) (Fedus, Zoph, and Shazeer 2022; Shazeer et al. 2017) and mixture-of-depths (Raposo et al. 2024). We showed that at the byte level, DC is much more effective than MoE when controlled for parameters and compute (Figure 12), and leave fleshing out further connections and comparisons for future work. We also note that H-Net can be viewed as orthogonal to MoE, which can be applied to sparsify any MLP layers within an H-Net. Scale. The largest models in this paper were FLOP-matched to the equivalent of a 1.3B parameter Transformer. While we believe that this provides sufficient evidence for the effectiveness of this approach, it remains to validate H-Net at larger model sizes of 3B, 7B, and beyond. We note that while we observed no instabilities at our model sizes, the added complexity of H-Net and inherent difficulties of learning end-to-end discrete selection problems may require more serious investigation of potential stability challenges at larger scale. Scaling Laws. Formally estimating the scaling behavior of a model requires calculating scaling law coefficients that sweep across"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_21_1",
+                "paper": "dynamic_chunking",
+                "page": 21,
+                "score": 0.0743,
+                "tfidf_score": 0.0743,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "Table 6: Related architectures. Comparison of related architectures, particularly those focused on byte-level modeling. H-Net is the first architecture that enables dynamic, multi-stage hierarchies. Extended discussion is provided in Appendix A. Class Autoregressive Chunking Mechanism Multi-stage Example ArchitecturesHierarchy Isotropic ✗ — — ByT5 ✓ — — MambaByte Hierarchical (static) ✗ 𝑘-width pooling ✓ Funnel-Transformer Canine Charformer ✓ 𝑘-width pooling ✓ Hourglass Transformer SaShiMi MegaByte Block Transformer MBLM AU-Net 3 Hierarchical (external) ✗ delimiters ✗ eByte WSF ✓ delimiters ✗ DPT (Whitespaces) SpaceByte AU-Net 2 entropy ✗ DPT (Entropy) BLT Hierarchical (dynamic) ✓ soft matching ✗ MANTa soft gating ✗ MrT5 stochastic reparameterization ✗ DPT (Gumbel) Hierarchical (dynamic) ✓ dynamic chunking ✓ H-Net 21"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_31_2",
+                "paper": "dynamic_chunking",
+                "page": 31,
+                "score": 0.0666,
+                "tfidf_score": 0.0666,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "predefined vocabularies. • In Appendix A.1, we discuss the most directly related prior work on autoregressive sequence models, extending the overview from Section 1. • In Appendix A.2, we discuss non-autoregressive models. We note that essentially all autoregressive architectures can be turned into non-autoregressive architectures (including our proposed H-Net), and vice versa, which provide possible extensions of H-Net in future work. However, we provide this delineation because it marks an important difference in motivation that influences design considerations and downstream evaluations. • Appendix A.3 mentions other works in non-language modalities related to tokenization. We summarize our discussion on tokenizer-free architectures in Table 6. A.1 Autoregressive Tokenizer-free Architectures As outlined in Section 1, prior work on autoregressive tokenizers for architectures can be divided into four categories: 1. Non-hierarchical isotropic architectures. 2. Hierarchical architectures with static chunking strategies, where chunk boundaries are content-agnostic (usually some variant of fixed-width pooling). 3. Hierarchical architectures with external chunking strategeies, where chunk boundaries are provided by an external function or module. 4. Hierarchical architectures with dynamic chunking strategies, where chunk boundaries are content-dependent and learned end-to-end. A.1.1 Isotropic Architectures The most direct approach to modeling language with tokenizers is to simply model raw byte sequences with a standard sequence model architecture. Since this naive approach suffers from computational challenges on long sequences, Mam- baByte (Wang et al. 2024) proposed using a state space model for its linear-time efficiency. We similarly use Mamba(-2) (Dao and Gu 2024) layers in the outer stages of an H-Net. Notably, through"
+            }
+        ]
+    },
+    {
+        "configuration": "tfidf_top5_unique_pages",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "tfidf",
+        "top_k": 5,
+        "unique_pages": true,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.0847,
+            "highest_score": 0.1238,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    21
+                ],
+                [
+                    "dynamic_chunking",
+                    23
+                ],
+                [
+                    "dynamic_chunking",
+                    31
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.1238,
+                "tfidf_score": 0.1238,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.0822,
+                "tfidf_score": 0.0822,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_23_1",
+                "paper": "dynamic_chunking",
+                "page": 23,
+                "score": 0.0767,
+                "tfidf_score": 0.0767,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "generated; thus, it can be viewed as a model that can dynamically allocate latent test-time compute as well. Additionally, as the motivation of H-Net is to recursively build higher-order abstractions, we hypothesize that it would be more effective as a reasoning model that operates over its own learned concepts instead of arbitrary token inputs. Sparsity. H-Net can be viewed as a form of dynamic sparsity or conditional computation, and is related to concepts such as mixture-of-experts (MoE) (Fedus, Zoph, and Shazeer 2022; Shazeer et al. 2017) and mixture-of-depths (Raposo et al. 2024). We showed that at the byte level, DC is much more effective than MoE when controlled for parameters and compute (Figure 12), and leave fleshing out further connections and comparisons for future work. We also note that H-Net can be viewed as orthogonal to MoE, which can be applied to sparsify any MLP layers within an H-Net. Scale. The largest models in this paper were FLOP-matched to the equivalent of a 1.3B parameter Transformer. While we believe that this provides sufficient evidence for the effectiveness of this approach, it remains to validate H-Net at larger model sizes of 3B, 7B, and beyond. We note that while we observed no instabilities at our model sizes, the added complexity of H-Net and inherent difficulties of learning end-to-end discrete selection problems may require more serious investigation of potential stability challenges at larger scale. Scaling Laws. Formally estimating the scaling behavior of a model requires calculating scaling law coefficients that sweep across"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_21_1",
+                "paper": "dynamic_chunking",
+                "page": 21,
+                "score": 0.0743,
+                "tfidf_score": 0.0743,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "Table 6: Related architectures. Comparison of related architectures, particularly those focused on byte-level modeling. H-Net is the first architecture that enables dynamic, multi-stage hierarchies. Extended discussion is provided in Appendix A. Class Autoregressive Chunking Mechanism Multi-stage Example ArchitecturesHierarchy Isotropic ✗ — — ByT5 ✓ — — MambaByte Hierarchical (static) ✗ 𝑘-width pooling ✓ Funnel-Transformer Canine Charformer ✓ 𝑘-width pooling ✓ Hourglass Transformer SaShiMi MegaByte Block Transformer MBLM AU-Net 3 Hierarchical (external) ✗ delimiters ✗ eByte WSF ✓ delimiters ✗ DPT (Whitespaces) SpaceByte AU-Net 2 entropy ✗ DPT (Entropy) BLT Hierarchical (dynamic) ✓ soft matching ✗ MANTa soft gating ✗ MrT5 stochastic reparameterization ✗ DPT (Gumbel) Hierarchical (dynamic) ✓ dynamic chunking ✓ H-Net 21"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_31_2",
+                "paper": "dynamic_chunking",
+                "page": 31,
+                "score": 0.0666,
+                "tfidf_score": 0.0666,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "predefined vocabularies. • In Appendix A.1, we discuss the most directly related prior work on autoregressive sequence models, extending the overview from Section 1. • In Appendix A.2, we discuss non-autoregressive models. We note that essentially all autoregressive architectures can be turned into non-autoregressive architectures (including our proposed H-Net), and vice versa, which provide possible extensions of H-Net in future work. However, we provide this delineation because it marks an important difference in motivation that influences design considerations and downstream evaluations. • Appendix A.3 mentions other works in non-language modalities related to tokenization. We summarize our discussion on tokenizer-free architectures in Table 6. A.1 Autoregressive Tokenizer-free Architectures As outlined in Section 1, prior work on autoregressive tokenizers for architectures can be divided into four categories: 1. Non-hierarchical isotropic architectures. 2. Hierarchical architectures with static chunking strategies, where chunk boundaries are content-agnostic (usually some variant of fixed-width pooling). 3. Hierarchical architectures with external chunking strategeies, where chunk boundaries are provided by an external function or module. 4. Hierarchical architectures with dynamic chunking strategies, where chunk boundaries are content-dependent and learned end-to-end. A.1.1 Isotropic Architectures The most direct approach to modeling language with tokenizers is to simply model raw byte sequences with a standard sequence model architecture. Since this naive approach suffers from computational challenges on long sequences, Mam- baByte (Wang et al. 2024) proposed using a state space model for its linear-time efficiency. We similarly use Mamba(-2) (Dao and Gu 2024) layers in the outer stages of an H-Net. Notably, through"
+            }
+        ]
+    },
+    {
+        "configuration": "tfidf_top8",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "tfidf",
+        "top_k": 8,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 8,
+            "average_score": 0.0736,
+            "highest_score": 0.1238,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    4
+                ],
+                [
+                    "dynamic_chunking",
+                    21
+                ],
+                [
+                    "dynamic_chunking",
+                    23
+                ],
+                [
+                    "dynamic_chunking",
+                    31
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.1238,
+                "tfidf_score": 0.1238,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.0822,
+                "tfidf_score": 0.0822,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_23_1",
+                "paper": "dynamic_chunking",
+                "page": 23,
+                "score": 0.0767,
+                "tfidf_score": 0.0767,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "generated; thus, it can be viewed as a model that can dynamically allocate latent test-time compute as well. Additionally, as the motivation of H-Net is to recursively build higher-order abstractions, we hypothesize that it would be more effective as a reasoning model that operates over its own learned concepts instead of arbitrary token inputs. Sparsity. H-Net can be viewed as a form of dynamic sparsity or conditional computation, and is related to concepts such as mixture-of-experts (MoE) (Fedus, Zoph, and Shazeer 2022; Shazeer et al. 2017) and mixture-of-depths (Raposo et al. 2024). We showed that at the byte level, DC is much more effective than MoE when controlled for parameters and compute (Figure 12), and leave fleshing out further connections and comparisons for future work. We also note that H-Net can be viewed as orthogonal to MoE, which can be applied to sparsify any MLP layers within an H-Net. Scale. The largest models in this paper were FLOP-matched to the equivalent of a 1.3B parameter Transformer. While we believe that this provides sufficient evidence for the effectiveness of this approach, it remains to validate H-Net at larger model sizes of 3B, 7B, and beyond. We note that while we observed no instabilities at our model sizes, the added complexity of H-Net and inherent difficulties of learning end-to-end discrete selection problems may require more serious investigation of potential stability challenges at larger scale. Scaling Laws. Formally estimating the scaling behavior of a model requires calculating scaling law coefficients that sweep across"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_21_1",
+                "paper": "dynamic_chunking",
+                "page": 21,
+                "score": 0.0743,
+                "tfidf_score": 0.0743,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "Table 6: Related architectures. Comparison of related architectures, particularly those focused on byte-level modeling. H-Net is the first architecture that enables dynamic, multi-stage hierarchies. Extended discussion is provided in Appendix A. Class Autoregressive Chunking Mechanism Multi-stage Example ArchitecturesHierarchy Isotropic ✗ — — ByT5 ✓ — — MambaByte Hierarchical (static) ✗ 𝑘-width pooling ✓ Funnel-Transformer Canine Charformer ✓ 𝑘-width pooling ✓ Hourglass Transformer SaShiMi MegaByte Block Transformer MBLM AU-Net 3 Hierarchical (external) ✗ delimiters ✗ eByte WSF ✓ delimiters ✗ DPT (Whitespaces) SpaceByte AU-Net 2 entropy ✗ DPT (Entropy) BLT Hierarchical (dynamic) ✓ soft matching ✗ MANTa soft gating ✗ MrT5 stochastic reparameterization ✗ DPT (Gumbel) Hierarchical (dynamic) ✓ dynamic chunking ✓ H-Net 21"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_31_2",
+                "paper": "dynamic_chunking",
+                "page": 31,
+                "score": 0.0666,
+                "tfidf_score": 0.0666,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "predefined vocabularies. • In Appendix A.1, we discuss the most directly related prior work on autoregressive sequence models, extending the overview from Section 1. • In Appendix A.2, we discuss non-autoregressive models. We note that essentially all autoregressive architectures can be turned into non-autoregressive architectures (including our proposed H-Net), and vice versa, which provide possible extensions of H-Net in future work. However, we provide this delineation because it marks an important difference in motivation that influences design considerations and downstream evaluations. • Appendix A.3 mentions other works in non-language modalities related to tokenization. We summarize our discussion on tokenizer-free architectures in Table 6. A.1 Autoregressive Tokenizer-free Architectures As outlined in Section 1, prior work on autoregressive tokenizers for architectures can be divided into four categories: 1. Non-hierarchical isotropic architectures. 2. Hierarchical architectures with static chunking strategies, where chunk boundaries are content-agnostic (usually some variant of fixed-width pooling). 3. Hierarchical architectures with external chunking strategeies, where chunk boundaries are provided by an external function or module. 4. Hierarchical architectures with dynamic chunking strategies, where chunk boundaries are content-dependent and learned end-to-end. A.1.1 Isotropic Architectures The most direct approach to modeling language with tokenizers is to simply model raw byte sequences with a standard sequence model architecture. Since this naive approach suffers from computational challenges on long sequences, Mam- baByte (Wang et al. 2024) proposed using a state space model for its linear-time efficiency. We similarly use Mamba(-2) (Dao and Gu 2024) layers in the outer stages of an H-Net. Notably, through"
+            },
+            {
+                "rank": 6,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.0565,
+                "tfidf_score": 0.0565,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 7,
+                "chunk_id": "dynamic_chunking_23_2",
+                "paper": "dynamic_chunking",
+                "page": 23,
+                "score": 0.0564,
+                "tfidf_score": 0.0564,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "no instabilities at our model sizes, the added complexity of H-Net and inherent difficulties of learning end-to-end discrete selection problems may require more serious investigation of potential stability challenges at larger scale. Scaling Laws. Formally estimating the scaling behavior of a model requires calculating scaling law coefficients that sweep across a large range of model sizes and compute horizons (Kaplan et al. 2020; Hoffmann et al. 2022). We did not pursue this formal approach in this paper due to resource constraints. Instead, we used a simpler heuristic for the scaling behavior of our models, at least with respect to data. We note that • essentially all modern models live in the “overtrained\" regime (with respect to the formal scaling laws) due to inference considerations at deployment (Touvron, Martin, et al. 2023); and • these overtrained models often use modern schedulers that have extended periods of constant learning rates (Hu et al. 2024; DeepSeek-AI 2024). Thus, we decided to use the models’ losses during the constant phase as a proxy for how quickly they improve with data. We believe this still provides useful insight into scaling behaviors, and a more dedicated analysis of formal scaling laws remains an important topic for future work. BPB Calculation. For baseline BPE tokenized models throughout this work, we used the standard bits-per-byte (BPB) calculation of simply rescaling the negative log-likelihood (or log perplexity) by the average number of bytes per token (Gao, Biderman, et al. 2020; Wang et al. 2024; Slagle 2024). However, this is"
+            },
+            {
+                "rank": 8,
+                "chunk_id": "dynamic_chunking_4_2",
+                "paper": "dynamic_chunking",
+                "page": 4,
+                "score": 0.0527,
+                "tfidf_score": 0.0527,
+                "semantic_score": null,
+                "candidate_count": 314,
+                "text": "the tokenized Transformer of twice its size. Finally, H-Nets realize the benefits of overcoming tokenization: • Robustness. Without special data mixes, the pretrained H-Net is dramatically more robust to textual perturbations than the token-based Transformer, as evaluated on the noisy HellaSwag suite of benchmarks. • Interpretability. Qualitative visualizations of learned boundaries reveal that H-Net automatically discovers seman- tically coherent units without explicit supervision, validating that end-to-end learning successfully detects the structural patterns traditionally imposed through handcrafted tokenization. • Other languages. H-Net’s improvements are even more pronounced on languages without obvious segmentation cues, including Chinese and code (59.9→ 66.3 on XWinograd-zh compared to tokenized Transformer) and DNA language modeling (3.6× improved data efficiency compared to isotropic models). We publicly release model code5 and pretrained checkpoints6. 2 H-Net Architecture H-Nets are defined as hierarchical U-Net-like networks, but with data-dependent dynamic subsampling that is learned end-to-end together with the rest of the model. We first introduce H-Net’s hierarchical architecture for multi-level processing, establishing key design principles (Section 2.1). We then present our dynamic chunking mechanism that learns content-aware compression through standard optimization (Section 2.2). Next, we detail architectural and optimization enhancements specifically tailored for hierarchical sequence modeling (Section 2.3). Finally, we explain how H-Net preserves autoregressive properties throughout its hierarchical structure during both training and inference (Section 2.4). 2.1 Architectural Overview 2.1.1 Components of H-Net H-Net employs a hierarchical architecture comprising three primary components – encoder networks (E), main network (M), and decoder networks (D) – where each component is implemented with a"
+            }
+        ]
+    },
+    {
+        "configuration": "semantic_top3",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "semantic",
+        "top_k": 3,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 3,
+            "average_score": 0.4418,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    11
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": null,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.4413,
+                "tfidf_score": null,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_11_2",
+                "paper": "dynamic_chunking",
+                "page": 11,
+                "score": 0.4401,
+                "tfidf_score": null,
+                "semantic_score": 0.4401,
+                "candidate_count": 314,
+                "text": "+ M4 1024 , 1536 H-Net (2-stage) (3,3)-DC 7.0 870M M4 + T1M4 + T26 + M4T1 + M4 1024 , 1024 , 1536 #FLOPs matched to GPT-3 XL Transformer Token GPT2 1792 4.6 1.3B T24 2048 SpaceByte++ Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (space) Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (1-stage) Byte 6-DC 8192 4.7 1.3B M4 + T24 + M4 1024 , 2048 H-Net (2-stage) (3,3)-DC 6.9 1.6B M4 + T1M4 + T27 + M4T1 + M4 1024 , 1536 , 2048 • H-Net (pool) is a baseline ablating the effect of a simple chunking strategy that pools every 𝑘 tokens, which is expected to be weaker than all of the data-dependent chunking strategies. • H-Net (1-stage) is our full H-Net method with DC learned end-to-end (Section 2.2) with compression target𝑁 0 = 6. • H-Net (2-stage) is our full H-Net method, iterated to two nested stages using𝑁 0 = 3,𝑁 1 = 3. We provide results for two model scales,Large (L) and XL. Each scale is FLOP-matched to the corresponding GPT-3 (Brown et al. 2020) (i.e., GPT-3 L and GPT-3 XL) variant of the tokenized Transformer (760M and 1.3B parameters respectively). Experimental Setup. Following established practice (Xue et al. 2022; Wang et al. 2024; Slagle 2024), we measure performance using bits-per-byte (BPB) to ensure comparability across different input representations. For tokenized models, this amounts to simply rescaling the total negative log likelihood of a sequence"
+            }
+        ]
+    },
+    {
+        "configuration": "semantic_top5",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "semantic",
+        "top_k": 5,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.4354,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    11
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    32
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": null,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.4413,
+                "tfidf_score": null,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_11_2",
+                "paper": "dynamic_chunking",
+                "page": 11,
+                "score": 0.4401,
+                "tfidf_score": null,
+                "semantic_score": 0.4401,
+                "candidate_count": 314,
+                "text": "+ M4 1024 , 1536 H-Net (2-stage) (3,3)-DC 7.0 870M M4 + T1M4 + T26 + M4T1 + M4 1024 , 1024 , 1536 #FLOPs matched to GPT-3 XL Transformer Token GPT2 1792 4.6 1.3B T24 2048 SpaceByte++ Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (space) Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (1-stage) Byte 6-DC 8192 4.7 1.3B M4 + T24 + M4 1024 , 2048 H-Net (2-stage) (3,3)-DC 6.9 1.6B M4 + T1M4 + T27 + M4T1 + M4 1024 , 1536 , 2048 • H-Net (pool) is a baseline ablating the effect of a simple chunking strategy that pools every 𝑘 tokens, which is expected to be weaker than all of the data-dependent chunking strategies. • H-Net (1-stage) is our full H-Net method with DC learned end-to-end (Section 2.2) with compression target𝑁 0 = 6. • H-Net (2-stage) is our full H-Net method, iterated to two nested stages using𝑁 0 = 3,𝑁 1 = 3. We provide results for two model scales,Large (L) and XL. Each scale is FLOP-matched to the corresponding GPT-3 (Brown et al. 2020) (i.e., GPT-3 L and GPT-3 XL) variant of the tokenized Transformer (760M and 1.3B parameters respectively). Experimental Setup. Following established practice (Xue et al. 2022; Wang et al. 2024; Slagle 2024), we measure performance using bits-per-byte (BPB) to ensure comparability across different input representations. For tokenized models, this amounts to simply rescaling the total negative log likelihood of a sequence"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_32_2",
+                "paper": "dynamic_chunking",
+                "page": 32,
+                "score": 0.4268,
+                "tfidf_score": null,
+                "semantic_score": 0.4268,
+                "candidate_count": 314,
+                "text": "specifically operated over 8-bit quantized audio inputs, hence also was a form of byte-level modeling that used BPB as a metric. A.1.3 External Chunking An improvement to hierarchical architectures with static downsampling is to use content-aware chunking strategies that attempt to identify natural token boundaries based on semantic or statistical properties of the input data. Several recent models propose using the boundaries provided by an external module, with two main variations appearing. Delimiter-based methods. The most intuitive content-aware approach segments on surface-level syntactical boundaries, which can be often implemented by simple rules or regular expressions. Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023) proposed a variant that segmented on whitespace characters, effectively making each word its own token. SpaceByte (Slagle 2024) extends this to “space-like” delimiters (e.g., /, ], :) as natural boundary signals. This approach provides semantically meaningful chunking for languages with explicit word separators such as English text and code. However, delimiter-based methods cannot be used for inputs lacking explicit separators (e.g. many non-European languages, or other modalities such as DNA). Additionally, these approaches cannot be extended to multi-level hierarchical chunking due to ambiguities in defining natural delimiters at higher semantic levels. AU-Net (Videau et al. 2025) is a concurrent work that augments SpaceByte with additional stages of hierarchy using fixed-width chunking. Specifically, AU-Net 2 is SpaceByte with minor architectural modifications, while AU-Net 3 (and AU-Net 4) add additional levels of hierarchical with width-2 downsampling. In this work, we show that SpaceByte’s delimiter chunking strategy can be"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": null,
+                "semantic_score": 0.4249,
+                "candidate_count": 314,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            }
+        ]
+    },
+    {
+        "configuration": "semantic_top5_unique_pages",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "semantic",
+        "top_k": 5,
+        "unique_pages": true,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.4354,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    11
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    32
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": null,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.4413,
+                "tfidf_score": null,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_11_2",
+                "paper": "dynamic_chunking",
+                "page": 11,
+                "score": 0.4401,
+                "tfidf_score": null,
+                "semantic_score": 0.4401,
+                "candidate_count": 314,
+                "text": "+ M4 1024 , 1536 H-Net (2-stage) (3,3)-DC 7.0 870M M4 + T1M4 + T26 + M4T1 + M4 1024 , 1024 , 1536 #FLOPs matched to GPT-3 XL Transformer Token GPT2 1792 4.6 1.3B T24 2048 SpaceByte++ Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (space) Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (1-stage) Byte 6-DC 8192 4.7 1.3B M4 + T24 + M4 1024 , 2048 H-Net (2-stage) (3,3)-DC 6.9 1.6B M4 + T1M4 + T27 + M4T1 + M4 1024 , 1536 , 2048 • H-Net (pool) is a baseline ablating the effect of a simple chunking strategy that pools every 𝑘 tokens, which is expected to be weaker than all of the data-dependent chunking strategies. • H-Net (1-stage) is our full H-Net method with DC learned end-to-end (Section 2.2) with compression target𝑁 0 = 6. • H-Net (2-stage) is our full H-Net method, iterated to two nested stages using𝑁 0 = 3,𝑁 1 = 3. We provide results for two model scales,Large (L) and XL. Each scale is FLOP-matched to the corresponding GPT-3 (Brown et al. 2020) (i.e., GPT-3 L and GPT-3 XL) variant of the tokenized Transformer (760M and 1.3B parameters respectively). Experimental Setup. Following established practice (Xue et al. 2022; Wang et al. 2024; Slagle 2024), we measure performance using bits-per-byte (BPB) to ensure comparability across different input representations. For tokenized models, this amounts to simply rescaling the total negative log likelihood of a sequence"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_32_2",
+                "paper": "dynamic_chunking",
+                "page": 32,
+                "score": 0.4268,
+                "tfidf_score": null,
+                "semantic_score": 0.4268,
+                "candidate_count": 314,
+                "text": "specifically operated over 8-bit quantized audio inputs, hence also was a form of byte-level modeling that used BPB as a metric. A.1.3 External Chunking An improvement to hierarchical architectures with static downsampling is to use content-aware chunking strategies that attempt to identify natural token boundaries based on semantic or statistical properties of the input data. Several recent models propose using the boundaries provided by an external module, with two main variations appearing. Delimiter-based methods. The most intuitive content-aware approach segments on surface-level syntactical boundaries, which can be often implemented by simple rules or regular expressions. Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023) proposed a variant that segmented on whitespace characters, effectively making each word its own token. SpaceByte (Slagle 2024) extends this to “space-like” delimiters (e.g., /, ], :) as natural boundary signals. This approach provides semantically meaningful chunking for languages with explicit word separators such as English text and code. However, delimiter-based methods cannot be used for inputs lacking explicit separators (e.g. many non-European languages, or other modalities such as DNA). Additionally, these approaches cannot be extended to multi-level hierarchical chunking due to ambiguities in defining natural delimiters at higher semantic levels. AU-Net (Videau et al. 2025) is a concurrent work that augments SpaceByte with additional stages of hierarchy using fixed-width chunking. Specifically, AU-Net 2 is SpaceByte with minor architectural modifications, while AU-Net 3 (and AU-Net 4) add additional levels of hierarchical with width-2 downsampling. In this work, we show that SpaceByte’s delimiter chunking strategy can be"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": null,
+                "semantic_score": 0.4249,
+                "candidate_count": 314,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            }
+        ]
+    },
+    {
+        "configuration": "semantic_top8",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "semantic",
+        "top_k": 8,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 8,
+            "average_score": 0.4266,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    11
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    32
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ],
+                [
+                    "dynamic_chunking",
+                    34
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": null,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.4413,
+                "tfidf_score": null,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_11_2",
+                "paper": "dynamic_chunking",
+                "page": 11,
+                "score": 0.4401,
+                "tfidf_score": null,
+                "semantic_score": 0.4401,
+                "candidate_count": 314,
+                "text": "+ M4 1024 , 1536 H-Net (2-stage) (3,3)-DC 7.0 870M M4 + T1M4 + T26 + M4T1 + M4 1024 , 1024 , 1536 #FLOPs matched to GPT-3 XL Transformer Token GPT2 1792 4.6 1.3B T24 2048 SpaceByte++ Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (space) Spacelike 6.0 1.6B M4 + T31 + M4 1024 , 2048 H-Net (1-stage) Byte 6-DC 8192 4.7 1.3B M4 + T24 + M4 1024 , 2048 H-Net (2-stage) (3,3)-DC 6.9 1.6B M4 + T1M4 + T27 + M4T1 + M4 1024 , 1536 , 2048 • H-Net (pool) is a baseline ablating the effect of a simple chunking strategy that pools every 𝑘 tokens, which is expected to be weaker than all of the data-dependent chunking strategies. • H-Net (1-stage) is our full H-Net method with DC learned end-to-end (Section 2.2) with compression target𝑁 0 = 6. • H-Net (2-stage) is our full H-Net method, iterated to two nested stages using𝑁 0 = 3,𝑁 1 = 3. We provide results for two model scales,Large (L) and XL. Each scale is FLOP-matched to the corresponding GPT-3 (Brown et al. 2020) (i.e., GPT-3 L and GPT-3 XL) variant of the tokenized Transformer (760M and 1.3B parameters respectively). Experimental Setup. Following established practice (Xue et al. 2022; Wang et al. 2024; Slagle 2024), we measure performance using bits-per-byte (BPB) to ensure comparability across different input representations. For tokenized models, this amounts to simply rescaling the total negative log likelihood of a sequence"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_32_2",
+                "paper": "dynamic_chunking",
+                "page": 32,
+                "score": 0.4268,
+                "tfidf_score": null,
+                "semantic_score": 0.4268,
+                "candidate_count": 314,
+                "text": "specifically operated over 8-bit quantized audio inputs, hence also was a form of byte-level modeling that used BPB as a metric. A.1.3 External Chunking An improvement to hierarchical architectures with static downsampling is to use content-aware chunking strategies that attempt to identify natural token boundaries based on semantic or statistical properties of the input data. Several recent models propose using the boundaries provided by an external module, with two main variations appearing. Delimiter-based methods. The most intuitive content-aware approach segments on surface-level syntactical boundaries, which can be often implemented by simple rules or regular expressions. Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023) proposed a variant that segmented on whitespace characters, effectively making each word its own token. SpaceByte (Slagle 2024) extends this to “space-like” delimiters (e.g., /, ], :) as natural boundary signals. This approach provides semantically meaningful chunking for languages with explicit word separators such as English text and code. However, delimiter-based methods cannot be used for inputs lacking explicit separators (e.g. many non-European languages, or other modalities such as DNA). Additionally, these approaches cannot be extended to multi-level hierarchical chunking due to ambiguities in defining natural delimiters at higher semantic levels. AU-Net (Videau et al. 2025) is a concurrent work that augments SpaceByte with additional stages of hierarchy using fixed-width chunking. Specifically, AU-Net 2 is SpaceByte with minor architectural modifications, while AU-Net 3 (and AU-Net 4) add additional levels of hierarchical with width-2 downsampling. In this work, we show that SpaceByte’s delimiter chunking strategy can be"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": null,
+                "semantic_score": 0.4249,
+                "candidate_count": 314,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 6,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.4242,
+                "tfidf_score": null,
+                "semantic_score": 0.4242,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 7,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.4076,
+                "tfidf_score": null,
+                "semantic_score": 0.4076,
+                "candidate_count": 314,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 8,
+                "chunk_id": "dynamic_chunking_34_3",
+                "paper": "dynamic_chunking",
+                "page": 34,
+                "score": 0.404,
+                "tfidf_score": null,
+                "semantic_score": 0.404,
+                "candidate_count": 314,
+                "text": "chunk size), or the chunk size can directly be increased to leverage parameters more efficiently. This resembles the idea of increasing a vocabulary in tokenized models (which would generally increase the average length of tokens). SuperBPE (Liu et al. 2025) shows that allowing vocabulary tokens to cross whitespace boundaries can also improve performance. This is related to H-Net’s motivation of higher-level chunking of words into phrases; empirically, Figure 4 shows how the 2-stage H-Net finds semantic multi-word groups in the inner stage. Cross-Tokenizer Transfer. Minixhofer, Ponti, and Vulić (2024) and Minixhofer, Vulić, and Ponti (2025) address the problem of tokenizer transfer, or adapting models across different tokenizers (for example for cross-language or cross- modality usage, or for knowledge distillation). Other Effects of Tokenization. Lee et al. (2024) discuss the effects that tokenization has on arithmetic in LLMs. For example, comparing the performance of left-to-right vs. right-to-left tokenization. Hayase et al. (2024) show that examining the vocabulary of a BPE tokenizer leaks information about the data mix that it was trained on. Tokenization Theory. Schmidt et al. (2024) examined the hypothesis that the primary role of tokenization is to shrink the input sequence length. They invented a new tokenizer that has even higher compression rates than BPE (actually, they keep the same vocabulary but simply find different segmentations that are more compressed) yet leads to worse language models, providing evidence against the hypothesis. Rajaraman, Jiao, and Ramchandran (2024) showed that for certain data distributions, applying tokenization qualitatively changes what Transformers can"
+            }
+        ]
+    },
+    {
+        "configuration": "hybrid_top3",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "hybrid",
+        "top_k": 3,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 3,
+            "average_score": 0.2476,
+            "highest_score": 0.2532,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.2532,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.2493,
+                "tfidf_score": 0.1238,
+                "semantic_score": 0.3749,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.2403,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            }
+        ]
+    },
+    {
+        "configuration": "hybrid_top5",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "hybrid",
+        "top_k": 5,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.2416,
+            "highest_score": 0.2532,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.2532,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.2493,
+                "tfidf_score": 0.1238,
+                "semantic_score": 0.3749,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.2403,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.2332,
+                "tfidf_score": 0.0251,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.232,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 314,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            }
+        ]
+    },
+    {
+        "configuration": "hybrid_top5_unique_pages",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "hybrid",
+        "top_k": 5,
+        "unique_pages": true,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.2416,
+            "highest_score": 0.2532,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.2532,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.2493,
+                "tfidf_score": 0.1238,
+                "semantic_score": 0.3749,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.2403,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.2332,
+                "tfidf_score": 0.0251,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.232,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 314,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            }
+        ]
+    },
+    {
+        "configuration": "hybrid_top8",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "hybrid",
+        "top_k": 8,
+        "unique_pages": false,
+        "candidate_k": null,
+        "diagnostics": {
+            "retrieved_count": 8,
+            "average_score": 0.2356,
+            "highest_score": 0.2532,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    3
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    21
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ],
+                [
+                    "dynamic_chunking",
+                    34
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.2532,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 314,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_3_1",
+                "paper": "dynamic_chunking",
+                "page": 3,
+                "score": 0.2493,
+                "tfidf_score": 0.1238,
+                "semantic_score": 0.3749,
+                "candidate_count": 314,
+                "text": "D \u00014NPPUIJOH\u0001.PEVMF nd of toke sTh e _ _ ℰ $IVOLJOH !he_end_of_tokens ! %FDIVOLJOH ̂. ̅. '!'!\"#'!\"$'!\"% 1−'!1−'!\"#1−'!\"$ E \u00016QTBNQMFS C \u0001%PXOTBNQMFS B \u00013PVUJOH\u0001.PEVMF /0 - /0\" 0\"#$ * ̅. +\" %ZOBNJD\u0001$IVOLJOHn_e ℳ Figure 1: (left) Architectural overview of H-Net with a two-stage hierarchical design (𝑆 = 2). (right) Dynamic Chunking (DC). ( bottom-right ) Key components of a chunking layer: (a) a routing module for dynamically drawing chunk boundaries, and (b) a downsampler that selectively retains vectors based on boundary indicators, reducing sequence length while preserving semantically significant positions. ( top-right ) Key components of a dechunking layer: (c) a smoothing module for converting discrete chunks into interpolated representations, and (d) an upsampler that restores compressed vectors to their original resolution based on boundary indicators. Linear in equation (3) and STE in equation (9) are omitted in the illustration for brevity. language model: with a single stage of dynamic chunking, a byte-level H-Net matches the perplexity and downstream performance of a strong BPE-tokenized Transformer at sizes exceeding 1B parameters. Empirically, the dynamic chunking module naturally compresses data to a similar resolution as BPE tokenizers (4.5-5 bytes/chunk) and qualitatively learns meaningful boundaries, all without any external supervision or heuristics. 3"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.2403,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 314,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_12_2",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.2332,
+                "tfidf_score": 0.0251,
+                "semantic_score": 0.4413,
+                "candidate_count": 314,
+                "text": "the FLOPs. • H-Net (pool) is much worse than all other H-Net variants, validating that fixed-width chunking is not effective. • SpaceByte is much worse than SpaceByte++, validating our strategy for network design as well as usage of Mamba in the outer networks (Section 2.1). SpaceByte++ is in turn worse than H-Net (space), validating our improved signal propagation techniques (Section 2.3). • H-Net (space) is a very strong model reaching the performance of the BPE Transformer, validating the effect of data-dependent chunking strategies together with a well-designed hierarchical architecture. • H-Net (1-stage) is stronger than H-Net (space), validating that our dynamic chunking mechanism successfully learns how to segment data in a context-dependent way that improves over strong heuristics. • H-Net (2-stage) is significantly better than H-Net (1-stage) , validating that iterated dynamic chunking can potentially learn a nested hierarchy of useful features, and leverage compute and parameters even more effectively. XL Scale. At the XL scale, we zoom in more closely and compare only the strongest set of methods: SpaceByte++, H-Net (space), H-Net (1-stage), and H-Net (2-stage). The same trends hold as at theLarge scale. Our SpaceByte++ baseline is strong, but slightly worse than the BPE Transformer baseline. On the other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.232,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 314,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 6,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.2289,
+                "tfidf_score": 0.0328,
+                "semantic_score": 0.4249,
+                "candidate_count": 314,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 7,
+                "chunk_id": "dynamic_chunking_21_1",
+                "paper": "dynamic_chunking",
+                "page": 21,
+                "score": 0.2272,
+                "tfidf_score": 0.0743,
+                "semantic_score": 0.3801,
+                "candidate_count": 314,
+                "text": "Table 6: Related architectures. Comparison of related architectures, particularly those focused on byte-level modeling. H-Net is the first architecture that enables dynamic, multi-stage hierarchies. Extended discussion is provided in Appendix A. Class Autoregressive Chunking Mechanism Multi-stage Example ArchitecturesHierarchy Isotropic ✗ — — ByT5 ✓ — — MambaByte Hierarchical (static) ✗ 𝑘-width pooling ✓ Funnel-Transformer Canine Charformer ✓ 𝑘-width pooling ✓ Hourglass Transformer SaShiMi MegaByte Block Transformer MBLM AU-Net 3 Hierarchical (external) ✗ delimiters ✗ eByte WSF ✓ delimiters ✗ DPT (Whitespaces) SpaceByte AU-Net 2 entropy ✗ DPT (Entropy) BLT Hierarchical (dynamic) ✓ soft matching ✗ MANTa soft gating ✗ MrT5 stochastic reparameterization ✗ DPT (Gumbel) Hierarchical (dynamic) ✓ dynamic chunking ✓ H-Net 21"
+            },
+            {
+                "rank": 8,
+                "chunk_id": "dynamic_chunking_34_3",
+                "paper": "dynamic_chunking",
+                "page": 34,
+                "score": 0.2207,
+                "tfidf_score": 0.0373,
+                "semantic_score": 0.404,
+                "candidate_count": 314,
+                "text": "chunk size), or the chunk size can directly be increased to leverage parameters more efficiently. This resembles the idea of increasing a vocabulary in tokenized models (which would generally increase the average length of tokens). SuperBPE (Liu et al. 2025) shows that allowing vocabulary tokens to cross whitespace boundaries can also improve performance. This is related to H-Net’s motivation of higher-level chunking of words into phrases; empirically, Figure 4 shows how the 2-stage H-Net finds semantic multi-word groups in the inner stage. Cross-Tokenizer Transfer. Minixhofer, Ponti, and Vulić (2024) and Minixhofer, Vulić, and Ponti (2025) address the problem of tokenizer transfer, or adapting models across different tokenizers (for example for cross-language or cross- modality usage, or for knowledge distillation). Other Effects of Tokenization. Lee et al. (2024) discuss the effects that tokenization has on arithmetic in LLMs. For example, comparing the performance of left-to-right vs. right-to-left tokenization. Hayase et al. (2024) show that examining the vocabulary of a BPE tokenizer leaks information about the data mix that it was trained on. Tokenization Theory. Schmidt et al. (2024) examined the hypothesis that the primary role of tokenization is to shrink the input sequence length. They invented a new tokenizer that has even higher compression rates than BPE (actually, they keep the same vocabulary but simply find different segmentations that are more compressed) yet leads to worse language models, providing evidence against the hypothesis. Rajaraman, Jiao, and Ramchandran (2024) showed that for certain data distributions, applying tokenization qualitatively changes what Transformers can"
+            }
+        ]
+    },
+    {
+        "configuration": "two_stage_top3",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "two_stage",
+        "top_k": 3,
+        "unique_pages": false,
+        "candidate_k": 20,
+        "diagnostics": {
+            "retrieved_count": 3,
+            "average_score": 0.4311,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 20,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": 0.0328,
+                "semantic_score": 0.4249,
+                "candidate_count": 20,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.4242,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 20,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            }
+        ]
+    },
+    {
+        "configuration": "two_stage_top5",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "two_stage",
+        "top_k": 5,
+        "unique_pages": false,
+        "candidate_k": 20,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.421,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ],
+                [
+                    "dynamic_chunking",
+                    34
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 20,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": 0.0328,
+                "semantic_score": 0.4249,
+                "candidate_count": 20,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.4242,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 20,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.4076,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 20,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_34_3",
+                "paper": "dynamic_chunking",
+                "page": 34,
+                "score": 0.404,
+                "tfidf_score": 0.0373,
+                "semantic_score": 0.404,
+                "candidate_count": 20,
+                "text": "chunk size), or the chunk size can directly be increased to leverage parameters more efficiently. This resembles the idea of increasing a vocabulary in tokenized models (which would generally increase the average length of tokens). SuperBPE (Liu et al. 2025) shows that allowing vocabulary tokens to cross whitespace boundaries can also improve performance. This is related to H-Net’s motivation of higher-level chunking of words into phrases; empirically, Figure 4 shows how the 2-stage H-Net finds semantic multi-word groups in the inner stage. Cross-Tokenizer Transfer. Minixhofer, Ponti, and Vulić (2024) and Minixhofer, Vulić, and Ponti (2025) address the problem of tokenizer transfer, or adapting models across different tokenizers (for example for cross-language or cross- modality usage, or for knowledge distillation). Other Effects of Tokenization. Lee et al. (2024) discuss the effects that tokenization has on arithmetic in LLMs. For example, comparing the performance of left-to-right vs. right-to-left tokenization. Hayase et al. (2024) show that examining the vocabulary of a BPE tokenizer leaks information about the data mix that it was trained on. Tokenization Theory. Schmidt et al. (2024) examined the hypothesis that the primary role of tokenization is to shrink the input sequence length. They invented a new tokenizer that has even higher compression rates than BPE (actually, they keep the same vocabulary but simply find different segmentations that are more compressed) yet leads to worse language models, providing evidence against the hypothesis. Rajaraman, Jiao, and Ramchandran (2024) showed that for certain data distributions, applying tokenization qualitatively changes what Transformers can"
+            }
+        ]
+    },
+    {
+        "configuration": "two_stage_top5_unique_pages",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "two_stage",
+        "top_k": 5,
+        "unique_pages": true,
+        "candidate_k": 20,
+        "diagnostics": {
+            "retrieved_count": 5,
+            "average_score": 0.421,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ],
+                [
+                    "dynamic_chunking",
+                    34
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 20,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": 0.0328,
+                "semantic_score": 0.4249,
+                "candidate_count": 20,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.4242,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 20,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.4076,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 20,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_34_3",
+                "paper": "dynamic_chunking",
+                "page": 34,
+                "score": 0.404,
+                "tfidf_score": 0.0373,
+                "semantic_score": 0.404,
+                "candidate_count": 20,
+                "text": "chunk size), or the chunk size can directly be increased to leverage parameters more efficiently. This resembles the idea of increasing a vocabulary in tokenized models (which would generally increase the average length of tokens). SuperBPE (Liu et al. 2025) shows that allowing vocabulary tokens to cross whitespace boundaries can also improve performance. This is related to H-Net’s motivation of higher-level chunking of words into phrases; empirically, Figure 4 shows how the 2-stage H-Net finds semantic multi-word groups in the inner stage. Cross-Tokenizer Transfer. Minixhofer, Ponti, and Vulić (2024) and Minixhofer, Vulić, and Ponti (2025) address the problem of tokenizer transfer, or adapting models across different tokenizers (for example for cross-language or cross- modality usage, or for knowledge distillation). Other Effects of Tokenization. Lee et al. (2024) discuss the effects that tokenization has on arithmetic in LLMs. For example, comparing the performance of left-to-right vs. right-to-left tokenization. Hayase et al. (2024) show that examining the vocabulary of a BPE tokenizer leaks information about the data mix that it was trained on. Tokenization Theory. Schmidt et al. (2024) examined the hypothesis that the primary role of tokenization is to shrink the input sequence length. They invented a new tokenizer that has even higher compression rates than BPE (actually, they keep the same vocabulary but simply find different segmentations that are more compressed) yet leads to worse language models, providing evidence against the hypothesis. Rajaraman, Jiao, and Ramchandran (2024) showed that for certain data distributions, applying tokenization qualitatively changes what Transformers can"
+            }
+        ]
+    },
+    {
+        "configuration": "two_stage_top8",
+        "question": "What are the benefits of dynamic chunk sizes?",
+        "method": "two_stage",
+        "top_k": 8,
+        "unique_pages": false,
+        "candidate_k": 20,
+        "diagnostics": {
+            "retrieved_count": 8,
+            "average_score": 0.4088,
+            "highest_score": 0.4441,
+            "papers_found": [
+                "dynamic_chunking"
+            ],
+            "pages_found": [
+                [
+                    "dynamic_chunking",
+                    2
+                ],
+                [
+                    "dynamic_chunking",
+                    5
+                ],
+                [
+                    "dynamic_chunking",
+                    6
+                ],
+                [
+                    "dynamic_chunking",
+                    9
+                ],
+                [
+                    "dynamic_chunking",
+                    12
+                ],
+                [
+                    "dynamic_chunking",
+                    22
+                ],
+                [
+                    "dynamic_chunking",
+                    33
+                ],
+                [
+                    "dynamic_chunking",
+                    34
+                ]
+            ]
+        },
+        "passages": [
+            {
+                "rank": 1,
+                "chunk_id": "dynamic_chunking_5_1",
+                "paper": "dynamic_chunking",
+                "page": 5,
+                "score": 0.4441,
+                "tfidf_score": 0.0365,
+                "semantic_score": 0.4441,
+                "candidate_count": 20,
+                "text": "in Figure 1-(Left). Throughout this paper, we use superscripts to denote stage indices, though we omit them when all variables within an equation belong to the same stage. Drawing inspiration from the U-Net architecture (Ronneberger, Fischer, and Brox 2015), H-Net progressively compresses input sequences into fewer vectors with richer semantic embeddings through a chunking layer, processes these representa- tions in the main network, then decompresses the sequence back to its original resolution using a dechunking layer. Unlike traditional U-Net designs, however, H-Net dynamically determines chunking boundaries rather than using fixed-size pooling operations. The overall pipeline can be formalized as: ˆ𝑥𝑠 =E𝑠(𝑥𝑠), ˆ𝑧𝑆 =M(𝑥𝑆), ˆ𝑧𝑠 =D𝑠(𝑧𝑠), (1) where the chunking layer and the dechunking layer operations are defined as: (𝑥𝑠+1,𝑝𝑠) = Chunk( ˆ𝑥𝑠), (2) 𝑧𝑠 = Dechunk( ˆ𝑧𝑠+1,𝑝𝑠)+ Linear( ˆ𝑥𝑠). (3) The initial input to the model is𝑥0∈ R𝐿0×𝐷0 where𝐿0 is the input sequence length and𝐷0 is the embedding dimension. Intuitively,𝑝𝑠∈[ 0, 1]𝐿𝑠 represents the chunking router’s confidence that the token should be passed into the main stage. 7 This value is essential for both the chunk (Section 2.2.1) and dechunk operations (Section 2.2.2). 2.1.2 Design Principles Encoder and Decoder Networks. The encoder and decoder networks in H-Net face unique design constraints due to their dual objectives and computational requirements. Each encoder must simultaneously (i) preserve fine-grained information for transmission to its corresponding decoder through residual connections (3), and (ii) compress inputs into chunks of richer representations for the main network. The decoder, in turn, must effectively combine coarse-grained representations from"
+            },
+            {
+                "rank": 2,
+                "chunk_id": "dynamic_chunking_9_3",
+                "paper": "dynamic_chunking",
+                "page": 9,
+                "score": 0.4249,
+                "tfidf_score": 0.0328,
+                "semantic_score": 0.4249,
+                "candidate_count": 20,
+                "text": "input sequences, receive proportionally higher learning rates than inner stages operating on compressed representations. This scaling follows established principles that learning rates are adjusted based on effective batch size and model dimensions. The specific scaling factor we use accounts for both the total number of inputs processed at each stage and the corresponding hidden dimensions (see Appendix C). 9 With this modulation, the model achieves more stable training dynamics and improved convergence behavior across the entire hierarchy. In particular, we empirically find that since outer stages directly influence the chunk boundaries that inner stages depend on, the higher learning rates in the outer stages seem to accelerate learning the chunking mechanism. 2.4 Autoregressive Training and Inference Every component of H-Net (i.e., encoder-, decoder-, main- networks, and the dynamic chunking mechanism) is carefully designed to preserve autoregressive properties essential for language modeling. Training. During training, H-Net employs standard causal masking across all sequence mixing layers. DC maintains causality by computing boundary probabilities based only on current and previous representations. Specifically, the boundary probability𝑝𝑡 depends on𝑞𝑡 and𝑘𝑡 from the current and previous positions (equation(4)), ensuring no information leakage from future tokens. The smoothing module similarly maintains causality through its recursive formulation (equation (5)), where each output depends only on past compressed representations. Inference. For inference, H-Net generates raw bytes (or whatever the outermost modality is) autoregressively with a modified procedure to handle its hierarchical structure. Generation with a prompt proceeds as follows: 9We later realized that SpaceByte also followed muP LR scaling"
+            },
+            {
+                "rank": 3,
+                "chunk_id": "dynamic_chunking_33_1",
+                "paper": "dynamic_chunking",
+                "page": 33,
+                "score": 0.4242,
+                "tfidf_score": 0.0822,
+                "semantic_score": 0.4242,
+                "candidate_count": 20,
+                "text": "tuning entropy heuristics (iii) using hash embeddings, which can be considered an orthogonal architectural component which may be incorporated into H-Net as well if desired. Instead, we compared against SpaceByte (and our own stronger versions of SpaceByte), which we believe to be representative of the external-chunking family of methods and competitive to the entropy-based chunking strategy of BLT (for our main experiments such as English data). A.1.4 Dynamic Chunking The ideal tokenizer-free architecture would incorporate a dynamic chunking method that attempts to learn optimal segmentation strategies directly from data through gradient-based optimization. Such a method would be optimized jointly together with the outer (fine-resolution) and inner (coarse-resolution) networks, and be able to create boundaries that are content- and context- aware. The only prior work we are aware of that attempted a true dynamic chunking method is (one variant of) the Dynamic Pooling Transformer (DPT) (Nawrot, Chorowski, et al. 2023), which incorporates stochastic exploration mechanisms using Gumbel noise (Jang, Gu, and Poole 2017; Maddison, Mnih, and Teh 2017) to enable differentiable boundary selection during training. Despite their theoretical flexibility, trainable methods encounter critical challenges. The stochastic exploration process requires careful tuning of noise magnitudes and introduces high-variance gradients that destabilize training, making it difficult to scale to larger model sizes. In practice, the end-to-end (stochastic reparameterization) variant of DPT underperformed the external chunking variants (drawing boundaries on entropy spikes or whitespaces) (Nawrot, Chorowski, et al. 2023), illustrating the difficulty of this problem. Furthermore, the training instability prevented DPT from expanding to"
+            },
+            {
+                "rank": 4,
+                "chunk_id": "dynamic_chunking_2_2",
+                "paper": "dynamic_chunking",
+                "page": 2,
+                "score": 0.4076,
+                "tfidf_score": 0.0565,
+                "semantic_score": 0.4076,
+                "candidate_count": 20,
+                "text": "into the model, while overcoming challenges in efficiency, learnability, and stability at scale. Dynamic Chunking: End-to-end Sequence Modeling Without Tokenization In this work, we introduce an end-to-end hierarchical network (H-Net) that compresses raw data through a recursive, data-dependent dynamic chunking (DC) process (Figure 1). H-Nets match the efficiency of tokenized pipelines while substantially improving modeling ability, by replacing handcrafted heuristics with content-aware and context-dependent segmentation learned from data. Hierarchical Processing. The H-Net adopts the hierarchical architecture from prior work (Goel et al. 2022; Nawrot, Tworkowski, et al. 2022; Slagle 2024), resembling an autoregressive U-Net (Ronneberger, Fischer, and Brox 2015): (i) raw data is processed by a small encoder network, (ii) then downsampled and passed through a main network operating on compressed chunks, (iii) and finally upsampled before being passed through a decoder network operating on the original resolution. This modularity creates a natural processing hierarchy where outer stages capture fine-grained patterns while inner stages operate on coarse representations akin to traditional tokens. Crucially, while the main network contains the bulk of parameters and can be any standard architecture designed for operating on tokenized language—such as a Transformer (Vaswani et al. 2017) or state space model (SSM) (Gu and Dao 2024)—we show that the encoder and decoder networks are strongly improved by using SSMs, which have an inductive bias for compression (Gu 2025). Dynamic Chunking. H-Net’s core is a novel dynamic chunking (DC) mechanism which interfaces between the main network and the encoder/decoder networks, learning how to segment data while using"
+            },
+            {
+                "rank": 5,
+                "chunk_id": "dynamic_chunking_34_3",
+                "paper": "dynamic_chunking",
+                "page": 34,
+                "score": 0.404,
+                "tfidf_score": 0.0373,
+                "semantic_score": 0.404,
+                "candidate_count": 20,
+                "text": "chunk size), or the chunk size can directly be increased to leverage parameters more efficiently. This resembles the idea of increasing a vocabulary in tokenized models (which would generally increase the average length of tokens). SuperBPE (Liu et al. 2025) shows that allowing vocabulary tokens to cross whitespace boundaries can also improve performance. This is related to H-Net’s motivation of higher-level chunking of words into phrases; empirically, Figure 4 shows how the 2-stage H-Net finds semantic multi-word groups in the inner stage. Cross-Tokenizer Transfer. Minixhofer, Ponti, and Vulić (2024) and Minixhofer, Vulić, and Ponti (2025) address the problem of tokenizer transfer, or adapting models across different tokenizers (for example for cross-language or cross- modality usage, or for knowledge distillation). Other Effects of Tokenization. Lee et al. (2024) discuss the effects that tokenization has on arithmetic in LLMs. For example, comparing the performance of left-to-right vs. right-to-left tokenization. Hayase et al. (2024) show that examining the vocabulary of a BPE tokenizer leaks information about the data mix that it was trained on. Tokenization Theory. Schmidt et al. (2024) examined the hypothesis that the primary role of tokenization is to shrink the input sequence length. They invented a new tokenizer that has even higher compression rates than BPE (actually, they keep the same vocabulary but simply find different segmentations that are more compressed) yet leads to worse language models, providing evidence against the hypothesis. Rajaraman, Jiao, and Ramchandran (2024) showed that for certain data distributions, applying tokenization qualitatively changes what Transformers can"
+            },
+            {
+                "rank": 6,
+                "chunk_id": "dynamic_chunking_12_3",
+                "paper": "dynamic_chunking",
+                "page": 12,
+                "score": 0.3932,
+                "tfidf_score": 0.0371,
+                "semantic_score": 0.3932,
+                "candidate_count": 20,
+                "text": "other hand, all byte-level H-Net methods start off worse than the token-level Transformer, but scale better after enough data. H-Net (space), H-Net (1-stage), and H-Net (2-stage) cross over the tokenized Transformer after just 200B bytes, 100B bytes, and 30B bytes respectively. Beyond these points, H-Net’s performance advantage widens progressively, demonstrating that the benefits of learnable dynamic chunking get strengthened with additional training data, as the model continuously refines its chunking strategy. Downstream Evaluations. Table 2 presents zero-shot accuracy across diverse downstream benchmarks (Paperno et al. 2016; Zellers et al. 2019; Bisk et al. 2020; Clark, Cowhey, et al. 2018; Sakaguchi et al. 2021; Mihaylov et al. 2018) using lm-evaluation-harness (Gao, Tow, et al. 2024) for models at Large and XL scales. SpaceByte++, H-Net (space), and H-Net (1-stage) all have similar performance to the BPE Transformer at Large scale, and slightly outperform it at the XL scale, consistent with their close training curves (and possibly reflecting some noise in the evaluations). H-Net (2-stage) consistently achieves the highest performance across most tasks , outperforming 2.2% and 2.6% over the Transformer baseline at Large and XL scales respectively. Notably, the Large H-Net (2-stage) matches the average downstream performance of the XL BPE Transformer. 14Just as in the original Mamba (Gu and Dao 2024) and Mamba-2 (Dao and Gu 2024) blocks, our Mamba layers have roughly 6(𝐷𝑠)2 parameters and Transformer layers have 12(𝐷𝑠)2 parameters in stage𝑠. 12"
+            },
+            {
+                "rank": 7,
+                "chunk_id": "dynamic_chunking_22_2",
+                "paper": "dynamic_chunking",
+                "page": 22,
+                "score": 0.3885,
+                "tfidf_score": 0.047,
+                "semantic_score": 0.3885,
+                "candidate_count": 20,
+                "text": "to more standard pipelines; our current implementation may be approximately up to 2× slower than an isotropic model during training. Note that the memory usage of our model is also dynamic, unlike standard sequence models, so other edge cases may happen, such as unlucky batches of sequences that are too long and overflow the device memory. Relatedly, one difficulty with stepping H-Net in batched mode is that different tokens in the batch may require different amounts of compute. We believe that such considerations are not fundamental and will be an important subject of future work; just as how related dynamic sparsity and conditional compute methods such as Mixture-of-Experts and speculative decoding (Leviathan, Kalman, and Matias 2023; Chen et al. 2023) benefited from years of dedicated engineering improvements. Deeper Hierarchies. H-Net is the first dynamic hierarchical model that can recursively nest its chunking strategy (see Table 6 and Appendix A). In this paper, we showed that iterating H-Net from 0 stages (i.e. an isotropic model) to 1 stage and from 1 stage to 2 stages consistently improves performance. We did not attempt a 3-stage H-Net at all for simplicity. Testing if H-Net can be iterated even deeper remains an immediate direction to explore. Global Sequence Model Considerations. Much research on sequence model architectures has focused on individual layers, where the tradeoffs are often quite direct. For example, recurrent models such as state space models (Gu 2023; Gu and Dao 2024) and linear attention variants (Katharopoulos et al. 2020; Yang, Wang, Shen,"
+            },
+            {
+                "rank": 8,
+                "chunk_id": "dynamic_chunking_6_3",
+                "paper": "dynamic_chunking",
+                "page": 6,
+                "score": 0.384,
+                "tfidf_score": 0.0438,
+                "semantic_score": 0.384,
+                "candidate_count": 20,
+                "text": "compression strategies – including mean pooling, max pooling, or cross-attention – we adopt direct selection of boundary-marked vectors for its simplicity and effectiveness (see Appendix E.1 for ablations). As illustrated in Figure 1-(b), this approach follows a straightforward selection rule: vectors where 𝑏𝑡 = 1 are retained in the compressed sequence𝑥𝑠+1, while those where𝑏𝑡 = 0 are discarded. Likewise, the same downsampler applies to boundary probabilities, compressing𝑝𝑠 into𝑃𝑠+1 for use in a dechunking layer (see Section 2.2.2). 2.2.2 Dechunking The dechunking layer (Dechunk in equation (3)) consists of a smoothing module and upsampler, as illustrated in Figure 1- ( top-right ). Smoothing Module. The critical challenge in training a dynamic chunking module lies in the discrete nature of chunk boundaries, which impedes gradient flow during backpropagation. We introduce the smoothing module as a technique to address this problem. As illustrated in Figure 1-(c), this component transforms discrete chunking operations into 6"
+            }
+        ]
+    }
+]
